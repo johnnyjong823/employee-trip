@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>員工旅遊 飯店比較</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f3ec; --card:#ffffff; --ink:#1d2433; --muted:#5f6878; --line:#e6e0d5; --soft:#efe9df;
+  --gold:#b8862f;
+  --yilan:#1f7a6d; --chiayi:#8a6a14; --tainan:#c0532b; --kaohsiung:#2463a6; --taoyuan:#6b5b95;
+  --doc:#2f6fb3; --doc-bg:#e6effa; --web:#23804f; --web-bg:#e3f4ea; --tbc:#9a5800; --tbc-bg:#fff0d6; --est:#6b4fa0; --est-bg:#efe9fb;
+  --alert:#b42318; --alert-bg:#fdeeec;
+  --s-room:#35507a; --s-food:#d08a3a; --s-move:#5f9f88;
+  --shadow:0 1px 2px rgba(29,36,51,.06),0 8px 24px rgba(29,36,51,.08);
+  --shadow-lg:0 2px 4px rgba(29,36,51,.08),0 18px 48px rgba(29,36,51,.16);
+  --radius:16px;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#14171f; --card:#1c212c; --ink:#eef0f4; --muted:#a4acba; --line:#2d3441; --soft:#232936;
+    --doc-bg:#1d2f45; --web-bg:#173526; --tbc-bg:#3a2a0f; --est-bg:#2b2340; --alert-bg:#3a1c1a;
+    --doc:#8db8ea; --web:#7fd0a3; --tbc:#f0b357; --est:#c3aef0; --alert:#ff8f84;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14171f; --card:#1c212c; --ink:#eef0f4; --muted:#a4acba; --line:#2d3441; --soft:#232936;
+  --doc-bg:#1d2f45; --web-bg:#173526; --tbc-bg:#3a2a0f; --est-bg:#2b2340; --alert-bg:#3a1c1a;
+  --doc:#8db8ea; --web:#7fd0a3; --tbc:#f0b357; --est:#c3aef0; --alert:#ff8f84;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--doc)}
+.container{max-width:1180px;margin:0 auto;padding:0 16px}
+h2.sec-title{font-family:var(--serif);font-size:clamp(24px,3.2vw,34px);margin:0 0 6px;letter-spacing:.02em}
+.sec-sub{color:var(--muted);margin:0 0 24px}
+section.block{padding:56px 0 8px;scroll-margin-top:64px}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:700;text-transform:uppercase}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:560px;display:grid;color:#fff;overflow:hidden;isolation:isolate}
+.hero-mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);z-index:-2}
+.hero-mosaic div{background-size:cover;background-position:center;transform:scale(1.08);animation:kenburns 18s ease-in-out infinite alternate}
+.hero-mosaic div:nth-child(2){animation-delay:-4s}.hero-mosaic div:nth-child(3){animation-delay:-8s}.hero-mosaic div:nth-child(4){animation-delay:-12s}
+@keyframes kenburns{from{transform:scale(1.08) translateY(0)}to{transform:scale(1.18) translateY(-2%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,20,30,.35) 0%,rgba(16,20,30,.55) 45%,rgba(16,20,30,.92) 100%)}
+.hero-inner{align-self:end;padding:120px 16px 48px;max-width:1180px;margin:0 auto;width:100%}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(36px,6vw,68px);line-height:1.15;margin:8px 0 12px;letter-spacing:.04em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero p.lead{font-size:clamp(15px,1.8vw,18px);max-width:720px;opacity:.92;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px;max-width:720px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 14px;backdrop-filter:blur(6px)}
+.stat b{display:block;font-family:var(--serif);font-size:30px;line-height:1.1}
+.stat span{font-size:13px;opacity:.85}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .container{display:flex;align-items:center;gap:6px;height:56px;overflow-x:auto;scrollbar-width:none}
+.nav .container::-webkit-scrollbar{display:none}
+.nav .brand{font-family:var(--serif);font-weight:700;margin-right:10px;white-space:nowrap}
+.nav a.link{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;padding:6px 12px;border-radius:999px;transition:background .2s,color .2s}
+.nav a.link:hover{background:var(--soft);color:var(--ink)}
+.nav a.link.active{background:var(--ink);color:var(--paper)}
+.theme-btn{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;width:36px;height:36px;cursor:pointer;flex:none;font-size:16px}
+
+/* ---------- TAGS ---------- */
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap;vertical-align:1px;line-height:1.6}
+.t-doc{color:var(--doc);background:var(--doc-bg)}
+.t-web{color:var(--web);background:var(--web-bg)}
+.t-tbc{color:var(--tbc);background:var(--tbc-bg)}
+.t-est{color:var(--est);background:var(--est-bg)}
+.tbc{color:var(--tbc);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+
+/* ---------- ALERTS ---------- */
+.alert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.alert-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--alert));border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.alert-card .when{font-weight:700;color:var(--c,var(--alert));font-size:13px;letter-spacing:.04em}
+.alert-card h4{margin:2px 0 4px;font-size:16px}
+.alert-card p{margin:0;color:var(--muted);font-size:14px}
+
+/* ---------- PICKS ---------- */
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.pick{position:relative;border-radius:var(--radius);overflow:hidden;min-height:250px;color:#fff;display:flex;align-items:flex-end;box-shadow:var(--shadow);isolation:isolate;text-decoration:none}
+.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.pick::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.82))}
+.pick:hover img{transform:scale(1.06)}
+.pick .in{padding:18px}
+.pick .lab{display:inline-block;font-size:12px;font-weight:700;background:var(--gold);color:#1d2433;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.pick h4{margin:0 0 4px;font-family:var(--serif);font-size:21px}
+.pick p{margin:0;font-size:13.5px;opacity:.92}
+
+/* ---------- REGIONS ---------- */
+.regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.region{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border-top:5px solid var(--rc);position:relative;transition:transform .25s,box-shadow .25s}
+.region:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.region h3{margin:0;font-family:var(--serif);font-size:22px;color:var(--rc)}
+.region .mode{font-size:13px;color:var(--muted);margin-bottom:10px}
+.region .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.2}
+.region .big small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted)}
+.region ul{margin:8px 0 0;padding-left:18px;font-size:13.5px}
+.region li{margin:2px 0}
+.region .pc{font-size:13px;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.region .pc .p{color:var(--web)}.region .pc .c{color:var(--alert)}
+.info-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:16px}
+.info{background:var(--card);border-radius:var(--radius);padding:16px 18px;border:1px solid var(--line)}
+.info h4{margin:0 0 6px;font-size:16px}
+.info ul{margin:0;padding-left:18px;font-size:14px}
+
+/* ---------- CALCULATOR ---------- */
+.calc{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.controls{display:flex;flex-wrap:wrap;gap:18px 28px;padding:20px 22px;background:linear-gradient(135deg,var(--soft),transparent);border-bottom:1px solid var(--line)}
+.ctl label.t{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.04em}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px;position:relative}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.seg button.on{background:var(--ink);color:var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--paper);overflow:hidden}
+.step button{border:0;background:transparent;color:var(--ink);width:34px;height:34px;font-size:18px;cursor:pointer}
+.step button:hover{background:var(--soft)}
+.step output{min-width:44px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.results{padding:10px 22px 18px}
+.res-legend{display:flex;gap:16px;font-size:13px;color:var(--muted);padding:8px 0 4px;flex-wrap:wrap}
+.res-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.res{display:grid;grid-template-columns:28px minmax(150px,230px) 1fr 150px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.res:last-child{border-bottom:0}
+.res .rank{font-family:var(--serif);font-weight:900;font-size:20px;color:var(--muted);text-align:center}
+.res .nm{font-weight:700;line-height:1.3}
+.res .nm small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.bar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--soft)}
+.bar span{display:block;height:100%;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar-note{font-size:12px;color:var(--muted);margin-top:4px}
+.res .tot{text-align:right;font-variant-numeric:tabular-nums}
+.res .tot b{font-size:18px;display:block}
+.res .tot small{color:var(--muted);font-size:12.5px}
+.conf{font-size:11px;font-weight:700;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.conf.c-中{background:var(--web-bg);color:var(--web)}
+.conf.c-低{background:var(--tbc-bg);color:var(--tbc)}
+.calc-foot{font-size:12.5px;color:var(--muted);padding:12px 22px 18px;border-top:1px solid var(--line)}
+.scen-wrap{margin-top:22px}
+
+/* ---------- TABLES ---------- */
+.tbl-wrap{overflow-x:auto;background:var(--card);border-radius:14px;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--soft);font-size:12.5px;letter-spacing:.03em;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.cmp th:first-child,.cmp td:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:160px;box-shadow:1px 0 0 var(--line)}
+.cmp thead th:first-child{background:var(--soft);z-index:2}
+.cmp td{min-width:135px}
+#scenTable th:first-child,#scenTable td:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:150px;box-shadow:1px 0 0 var(--line)}
+#scenTable thead th:first-child{background:var(--soft);z-index:2}
+a.tel-link{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;white-space:nowrap}
+.best{background:var(--web-bg);color:var(--web);font-weight:700;border-radius:6px;padding:0 4px}
+
+/* ---------- FILTER ---------- */
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filter button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:6px 16px;border-radius:999px;cursor:pointer;transition:all .2s}
+.filter button:hover{border-color:var(--ink)}
+.filter button.on{background:var(--fc,var(--ink));border-color:var(--fc,var(--ink));color:#fff}
+.is-hidden{display:none!important}
+
+/* ---------- HOTEL CARDS ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:22px;align-items:start}
+.hcard{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s,opacity .7s;scroll-margin-top:72px;display:flex;flex-direction:column}
+.hcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.gallery{position:relative;aspect-ratio:16/9;background:#222;overflow:hidden;cursor:zoom-in}
+.gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease,transform 6s ease;transform:scale(1.02)}
+.gallery img.on{opacity:1;transform:scale(1.07)}
+.gallery .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;color:#fff;font-size:12.5px;background:linear-gradient(transparent,rgba(0,0,0,.7));pointer-events:none}
+.gallery .nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#1d2433;font-size:18px;cursor:pointer;opacity:0;transition:opacity .25s;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.gallery:hover .nav-btn,.gallery:focus-within .nav-btn{opacity:1}
+@media (hover:none){.gallery .nav-btn{opacity:1}}
+.gallery .prev{left:10px}.gallery .next{right:10px}
+.gallery .dots{position:absolute;right:12px;bottom:12px;display:flex;gap:5px}
+.gallery .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);transition:all .3s}
+.gallery .dots i.on{background:#fff;width:18px;border-radius:4px}
+.gallery .rbadge{position:absolute;left:12px;top:12px;background:var(--rc);color:#fff;font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.gallery .note-badge{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px}
+.thumbs{display:none}
+.hbody{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.hbody .stars{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.04em}
+.hbody h3{font-family:var(--serif);font-size:23px;margin:2px 0 0;line-height:1.3}
+.hbody .en{color:var(--muted);font-size:13px;margin-bottom:8px}
+.hbody .pitch{font-size:14.5px;margin:0 0 12px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.kv div{background:var(--paper);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5}
+.kv div b{display:block;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.contact{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+details.more{margin-top:auto;border-top:1px solid var(--line)}
+details.more summary{cursor:pointer;list-style:none;padding:12px 0 0;font-weight:700;color:var(--rc,var(--ink));display:flex;align-items:center;gap:8px;user-select:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary .chev{transition:transform .3s;display:inline-block}
+details.more[open] summary .chev{transform:rotate(90deg)}
+.more-body{padding-top:6px;animation:fadeDown .35s ease}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.more-body h5{font-size:14.5px;margin:16px 0 6px;display:flex;align-items:center;gap:8px}
+.q{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--rc);color:#fff;font-size:12px;font-weight:700;flex:none}
+.more-body ul{margin:0;padding-left:20px;font-size:14px}
+.more-body li{margin:3px 0}
+.more-body .mini{overflow-x:auto}
+.more-body table{font-size:12.5px;margin:6px 0;border:1px solid var(--line)}
+.more-body th,.more-body td{padding:5px 8px}
+
+/* ---------- CHECKLIST ---------- */
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.check{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;border-top:4px solid var(--rc,var(--ink))}
+.check h4{margin:0;font-size:17px}
+.check .tel{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px;cursor:pointer;border-bottom:1px dashed var(--line)}
+.check label:last-child{border-bottom:0}
+.check input{margin-top:5px;accent-color:var(--rc,var(--ink));width:16px;height:16px;flex:none}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.progress{height:6px;border-radius:999px;background:var(--soft);overflow:hidden;margin:4px 0 8px}
+.progress i{display:block;height:100%;width:0;background:var(--rc,var(--ink));transition:width .4s}
+
+.sources{font-size:13px;color:var(--muted);columns:2 340px;column-gap:28px}
+.sources p{break-inside:avoid;margin:0 0 10px}
+footer{padding:40px 16px 60px;color:var(--muted);font-size:13px;text-align:center}
+
+/* ---------- LIGHTBOX ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,12,18,.92);display:none;align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:12px}
+.lb.open{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lb img{max-width:min(1200px,100%);max-height:78vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb .lb-cap{color:#ddd;font-size:14px;text-align:center}
+.lb button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .x{top:16px;right:16px}.lb .l{left:16px;top:50%}.lb .r{right:16px;top:50%}
+
+.totop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font-size:20px;cursor:pointer;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(12px);transition:all .3s;z-index:60;pointer-events:none}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.hcard.reveal.in:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .res{grid-template-columns:24px 1fr;grid-template-areas:"r n" "b b" "t t"}
+  .res .rank{grid-area:r}.res .nm{grid-area:n}.res .barbox{grid-area:b}.res .tot{grid-area:t;text-align:left}
+  .res .tot b{display:inline;margin-right:8px}
+  .kv{grid-template-columns:1fr}
+  .hero{min-height:620px}
+  .hero-mosaic{grid-template-columns:repeat(2,1fr)}
+  #scenTable th:nth-child(2),#scenTable td:nth-child(2){display:none}
+  #scenTable th:first-child,#scenTable td:first-child{min-width:118px}
+  .cmp th:first-child,.cmp td:first-child{min-width:118px}
+  table small{font-size:12px}
+  table{font-size:13px}
+}
+
+/* ---------- PRINT ---------- */
+@page{size:A4;margin:11mm 10mm}
+@page wide{size:A4 landscape;margin:10mm}
+@media print{
+  :root,:root[data-theme="dark"]{--paper:#fff;--card:#fff;--ink:#1d2433;--muted:#5f6878;--line:#dcd6cb;--soft:#f3efe8}
+  body{font-size:11.5px;background:#fff;color:#1d2433}
+  .nav,.totop,.lb,.controls,.results,.filter,.theme-btn,.calc-foot{display:none!important}
+  .hero{min-height:0;height:100mm}
+  .hero-mosaic div{animation:none;transform:none}
+  .hero-inner{padding:30px 16px 16px}
+  .hero h1{font-size:34px}
+  .stats{margin-top:12px}.stat b{font-size:22px}
+  section.block{padding:18px 0 0}
+  h2.sec-title{font-size:21px}
+  .sec-sub{margin-bottom:10px}
+  .reveal{opacity:1!important;transform:none!important}
+  .hcard,.region,.alert-card,.check,.calc,.tbl-wrap,.info{box-shadow:none!important;border:1px solid var(--line)}
+  .calc{border:0}
+  .cards{display:block}
+  .hcard{transform:none!important;display:block;margin-bottom:7mm;break-inside:auto}
+  .thumbs,.hbody .stars,.hbody h3,.hbody .en{break-after:avoid}
+  .hbody .pitch{font-size:12px}
+  .more-body ul,.more-body p{font-size:11px}
+  .more-body h5{margin:10px 0 4px;font-size:12.5px}
+  .gallery{display:none}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+  .headgrp{break-inside:avoid}
+  .thumbs figure{margin:0}
+  .thumbs img{width:100%;height:34mm;object-fit:cover;border-radius:6px}
+  .thumbs figcaption{font-size:9.5px;color:var(--muted)}
+  .hbody{padding:10px 14px}
+  .kv{grid-template-columns:repeat(4,1fr)}
+  .kv div{background:var(--soft)}
+  details.more summary{display:none}
+  .alert-card,.region,.check,.pick,tr,.kv,.info{break-inside:avoid}
+  .more-body h5{break-after:avoid}
+  .picks{grid-template-columns:repeat(3,1fr)}
+  .pick{min-height:150px;box-shadow:none}
+  .regions{grid-template-columns:repeat(3,1fr)}
+  .cmp-section{page:wide;break-before:page}
+  .cmp td,.cmp th{min-width:0;font-size:9.5px;padding:4px 5px}
+  .cmp th:first-child,.cmp td:first-child,#scenTable th:first-child,#scenTable td:first-child{position:static;min-width:0;box-shadow:none}
+  a.tel-link{text-decoration:none}
+  .tbl-wrap{overflow:visible}
+  .check-section{break-before:page}
+  .check-grid{grid-template-columns:repeat(2,1fr)}
+  .sources{columns:2}
+  .sources a{word-break:break-all}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-mosaic" aria-hidden="true">
+    <div style="background-image:url('images/yilan-evergreen-jiaosi-1.jpg')"></div>
+    <div style="background-image:url('images/kaohsiung-intercontinental-1.jpg')"></div>
+    <div style="background-image:url('images/tainan-silks-1.jpg')"></div>
+    <div style="background-image:url('images/chiayi-niceprince-1.jpg')"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="kicker">Company Trip · Hotel Shortlist</div>
+    <h1>員工旅遊<br>飯店比較整理</h1>
+    <p class="lead">宜蘭・嘉義・台南・高雄四個地區的 4–5 星飯店，依「房價、包廂、交通、團體優惠、高鐵聯票」逐項整理，並以 20 人、10 間房試算預算。</p>
+    <div class="chips">
+      <span class="chip">👥 約 20 人</span>
+      <span class="chip">🛏 約 10 間房</span>
+      <span class="chip">📍 新北市出發</span>
+      <span class="chip">🗓 2天1夜／3天2夜</span>
+      <span class="chip">⭐ 4–5 星・有包廂</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="4">4</b><span>目標地區</span></div>
+      <div class="stat"><b data-count="8">8</b><span>候選飯店</span></div>
+      <div class="stat"><b data-count="20">20</b><span>參加人數</span></div>
+      <div class="stat"><b data-count="10">10</b><span>預計房間</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="章節">
+  <div class="container">
+    <span class="brand">員旅比較</span>
+    <a class="link" href="#alerts">重點提醒</a>
+    <a class="link" href="#picks">初步建議</a>
+    <a class="link" href="#regions">地區交通</a>
+    <a class="link" href="#calc">預算試算</a>
+    <a class="link" href="#hotels">飯店介紹</a>
+    <a class="link" href="#compare">總比較表</a>
+    <a class="link" href="#checklist">致電清單</a>
+    <button class="theme-btn" id="themeBtn" title="切換深色／淺色" aria-label="切換深色／淺色">◐</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="block" style="padding-top:28px">
+  <div class="legend">
+    <span><b>資料標示：</b></span>
+    <span><span class="tag t-doc">文件</span> 原始文件（員旅A）</span>
+    <span><span class="tag t-web">查證</span> 官網／新聞／訂房網</span>
+    <span><span class="tag t-est">估</span> 依公開資料推估</span>
+    <span><span class="tag t-tbc">待確認</span> 查無公開資訊，需致電</span>
+    <span>價格為新台幣；「+10%」＝另加一成服務費。整理日期 2026/11/29。</span>
+  </div>
+</section>
+
+<!-- ================= ALERTS ================= -->
+<section class="block" id="alerts">
+  <div class="kicker">Heads-up</div>
+  <h2 class="sec-title">重點提醒</h2>
+  <p class="sec-sub">有期限、或會影響選擇的事情先看這裡。</p>
+  <div class="alert-grid">
+    <div class="alert-card reveal" style="--c:var(--alert)">
+      <div class="when">高鐵團體票</div>
+      <h4>一般團體 95 折已取消</h4>
+      <p>2026/4/27 起一般團體（11 人以上）改收全額。只剩「指定車次團體」6／7／77／85 折，限離峰車次。早鳥票（65／8／9 折）不能和團體票併用。</p>
+    </div>
+    <div class="alert-card reveal" style="--c:var(--kaohsiung)">
+      <div class="when">20 人同一間包廂</div>
+      <h4>目前只確認高雄洲際「涵閣」可坐 20 人</h4>
+      <p>其他飯店的中餐廳大多每桌上限 10 人，20 人要訂兩桌；能否在同一間包廂都要打電話確認。嘉義耐斯王子 5 樓有 32 坪的廳，可能也可以。</p>
+    </div>
+    <div class="alert-card reveal" style="--c:var(--tainan)">
+      <div class="when">飯店＋高鐵聯票</div>
+      <h4>多數「團體不適用」或只到 12/31</h4>
+      <p>禧榕軒聯票涵蓋 1–2 月但團體不適用；台南晶英 55 折到 12/31；兆品聯票起訖站要有「左營」，從板橋去嘉義不適用。</p>
+    </div>
+    <div class="alert-card reveal" style="--c:var(--yilan)">
+      <div class="when">宜蘭交通</div>
+      <h4>假日雪隧容易塞車</h4>
+      <p>宜蘭沒有高鐵；搭台鐵自強號板橋→礁溪約 1.5 小時最穩。自駕或遊覽車在假日回程（北上）常大塞車。</p>
+    </div>
+    <div class="alert-card reveal" style="--c:var(--taoyuan)">
+      <div class="when">12/03 前</div>
+      <h4>和逸桃園館「Hello, 2027」會員專案</h4>
+      <p>只能在 12/03 前下訂（入住 2027/1/6–12/30，最低 65 折）。但桃園不在這次的目標地區，僅供參考。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PICKS ================= -->
+<section class="block" id="picks">
+  <div class="kicker">Shortlist</div>
+  <h2 class="sec-title">初步建議</h2>
+  <p class="sec-sub">依目前公開資料的初步看法，最後仍以飯店報價為準。</p>
+  <div class="picks">
+    <a class="pick reveal" href="#h-evergreen">
+      <img src="images/yilan-evergreen-jiaosi-1.jpg" alt="長榮鳳凰酒店（礁溪）外觀" loading="lazy">
+      <div class="in"><span class="lab">交通最省・預算最好掌握</span><h4>宜蘭｜長榮鳳凰酒店（礁溪）</h4><p>台鐵約 1.5 小時、離礁溪站 300 公尺；10 人桌菜 11,888 +10% 公開透明；有溫泉。</p></div>
+    </a>
+    <a class="pick reveal" href="#h-intercontinental">
+      <img src="images/kaohsiung-intercontinental-1.jpg" alt="高雄洲際酒店外觀" loading="lazy">
+      <div class="in"><span class="lab">20 人同一包廂</span><h4>高雄｜高雄洲際酒店</h4><p>湛露「涵閣」可坐 20 人（晚餐低消 38,000）；捷運直達。但房價與高鐵費用最高。</p></div>
+    </a>
+    <a class="pick reveal" href="#h-niceprince">
+      <img src="images/chiayi-niceprince-1.jpg" alt="嘉義耐斯王子大飯店大廳" loading="lazy">
+      <div class="in"><span class="lab">五星・房價最低</span><h4>嘉義｜耐斯王子大飯店</h4><p>嘉義唯一五星，訂房網房價約 3,200 起；5 樓多間獨立宴會室；持高鐵票免費搭 BRT。</p></div>
+    </a>
+  </div>
+</section>
+
+<!-- ================= REGIONS ================= -->
+<section class="block" id="regions">
+  <div class="kicker">Getting there</div>
+  <h2 class="sec-title">地區比較｜從新北（板橋）出發</h2>
+  <p class="sec-sub">票價為全票單程，官網查詢（以 2026/12 平日為例）；「20 人來回」＝全票 × 2 × 20。</p>
+  <div class="regions">
+    <div class="region reveal" style="--rc:var(--yilan)">
+      <h3>宜蘭</h3><div class="mode">台鐵自強號・沒有高鐵</div>
+      <div class="big">303–327 <small>元／人單程</small></div>
+      <ul><li>板橋→礁溪 1:17–1:50</li><li>板橋→宜蘭 1:19–1:45</li><li>葛瑪蘭客運 1915：119–176 元</li><li>自駕國 5 約 60–75 分</li><li>20 人來回約 <b>12,120–13,080</b></li></ul>
+      <div class="pc"><span class="p">＋</span> 最近、交通費最低、有溫泉<br><span class="c">－</span> 假日雪隧塞車</div>
+    </div>
+    <div class="region reveal" style="--rc:var(--chiayi)">
+      <h3>嘉義</h3><div class="mode">高鐵嘉義站（太保）</div>
+      <div class="big">1,050 <small>元／人單程</small></div>
+      <ul><li>高鐵 1:05–1:35</li><li>高鐵站到市區 25–40 分（BRT 持高鐵票免費）</li><li>台鐵自強 732 元、2:33 起</li><li>20 人來回約 <b>42,000</b></li></ul>
+      <div class="pc"><span class="p">＋</span> 房價最便宜<br><span class="c">－</span> 高鐵站離市區遠</div>
+    </div>
+    <div class="region reveal" style="--rc:var(--tainan)">
+      <h3>台南</h3><div class="mode">高鐵台南站（沙崙）</div>
+      <div class="big">1,320 <small>元／人單程</small></div>
+      <ul><li>高鐵 1:14–1:52</li><li>到市區 25–40 分（H31 免費接駁／沙崙線）</li><li>台鐵自強 875 元、3:08 起</li><li>20 人來回約 <b>52,800</b></li></ul>
+      <div class="pc"><span class="p">＋</span> 古蹟、小吃多<br><span class="c">－</span> 高鐵站離市區遠</div>
+    </div>
+    <div class="region reveal" style="--rc:var(--kaohsiung)">
+      <h3>高雄</h3><div class="mode">高鐵左營站</div>
+      <div class="big">1,460 <small>元／人單程</small></div>
+      <ul><li>高鐵 1:26–2:06</li><li>捷運紅線到三多商圈約 20 分</li><li>20 人來回約 <b>58,400</b></li></ul>
+      <div class="pc"><span class="p">＋</span> 捷運方便、有 20 人包廂<br><span class="c">－</span> 交通費最高</div>
+    </div>
+    <div class="region reveal" style="--rc:var(--taoyuan)">
+      <h3>桃園 <small style="font-size:13px;color:var(--muted)">原文件</small></h3><div class="mode">高鐵桃園站</div>
+      <div class="big">130 <small>元／人單程</small></div>
+      <ul><li>高鐵 11–13 分</li><li>步行到飯店 10–15 分</li><li>20 人來回約 <b>5,200</b></li></ul>
+      <div class="pc"><span class="c">－</span> 不在這次的目標地區</div>
+    </div>
+  </div>
+  <div class="info-row">
+    <div class="info reveal">
+      <h4>🚄 高鐵團體票與早鳥</h4>
+      <ul>
+        <li>團體票：11 人以上，全團日期、車次、起訖站、車廂要相同。</li>
+        <li>一般團體 95 折已於 2026/4/27 取消；「指定車次團體」6／7／77／85 折，限離峰車次。</li>
+        <li>早鳥 65／8／9 折：開放訂位（約乘車日前 28 天）起賣，限量、須本人搭乘，不能併用團體票。</li>
+        <li>團體訂位洽高鐵客服 4066-3000。</li>
+      </ul>
+    </div>
+    <div class="info reveal">
+      <h4>🚌 包遊覽車（行情參考）</h4>
+      <ul>
+        <li>中巴（20–23 座）平日約 8,000–9,000／天，假日 10,000–11,000／天。</li>
+        <li>大巴（43 座）平日約 10,000／天；連續多日每天可折 500–1,500。</li>
+        <li>另計：司機小費約 1,000／天、住宿 1,000–2,000／晚、誤餐 150–200／餐、過路費與停車費。</li>
+        <li>宜蘭 2天1夜 中巴粗估約 21,000–26,000 <span class="tag t-est">估</span>；南部長途建議搭高鐵。實際請向車行索取書面報價。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALCULATOR ================= -->
+<section class="block" id="calc">
+  <div class="kicker">Budget</div>
+  <h2 class="sec-title">預算試算</h2>
+  <p class="sec-sub">調整條件，看每間飯店的總花費與每人平均。包含：住宿＋包廂晚餐＋城際來回交通（不含午餐、景點、市區交通）。</p>
+  <div class="calc reveal">
+    <div class="controls">
+      <div class="ctl"><label class="t">行程</label>
+        <div class="seg" data-key="nights"><button data-v="1" class="on">2天1夜</button><button data-v="2">3天2夜</button></div></div>
+      <div class="ctl"><label class="t">日期</label>
+        <div class="seg" data-key="day"><button data-v="wk" class="on">平日</button><button data-v="we">假日</button></div></div>
+      <div class="ctl"><label class="t">人數</label>
+        <div class="step" data-key="people" data-min="10" data-max="40"><button data-d="-1" aria-label="減少人數">−</button><output>20</output><button data-d="1" aria-label="增加人數">＋</button></div></div>
+      <div class="ctl"><label class="t">房間數</label>
+        <div class="step" data-key="rooms" data-min="5" data-max="20"><button data-d="-1" aria-label="減少房間">−</button><output>10</output><button data-d="1" aria-label="增加房間">＋</button></div></div>
+      <div class="ctl"><label class="t">包廂晚餐</label>
+        <div class="seg" data-key="dinners"><button data-v="1" class="on">1 次</button><button data-v="2">2 次</button></div></div>
+    </div>
+    <div class="results">
+      <div class="res-legend"><span><i style="background:var(--s-room)"></i>住宿</span><span><i style="background:var(--s-food)"></i>包廂晚餐</span><span><i style="background:var(--s-move)"></i>城際交通</span><span id="tableInfo"></span></div>
+      <div id="resList"></div>
+    </div>
+    <div class="calc-foot">※ 試算用的是目前查到的參考價（多為專案價、訂房網均價或文件估算），不是飯店的團體報價。「可信度 低」代表缺少關鍵數字。選「假日」時每晚都以假日價計；晚餐桌數＝人數 ÷ 10，無條件進位。</div>
+  </div>
+
+  <div class="scen-wrap reveal">
+    <h3 style="font-family:var(--serif);margin:0 0 8px">四種情境總表 <small style="font-family:var(--sans);font-size:13px;color:var(--muted);font-weight:500">（20 人、10 間房、1 次包廂晚餐；括號內為每人平均）</small></h3>
+    <div class="tbl-wrap"><table id="scenTable"></table></div>
+    <div id="assump" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- ================= HOTELS ================= -->
+<section class="block" id="hotels">
+  <div class="kicker">Hotels</div>
+  <h2 class="sec-title">飯店介紹</h2>
+  <p class="sec-sub">點照片可放大（電腦：滑鼠停在照片上會自動輪播；手機：左右滑動換照片）；電話號碼在手機上可直接點撥；點「完整資料」展開依清單 5 個問題整理的內容。上方地區篩選也會套用到預算試算。</p>
+  <div class="filter" id="filter"></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section class="block cmp-section" id="compare">
+  <div class="kicker">Side by side</div>
+  <h2 class="sec-title">總比較表</h2>
+  <p class="sec-sub">依原始清單的 5 個問題逐項對照，可左右滑動。</p>
+  <div class="tbl-wrap reveal"><table class="cmp" id="cmpTable"></table></div>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+<section class="block check-section" id="checklist">
+  <div class="kicker">To call</div>
+  <h2 class="sec-title">致電確認清單</h2>
+  <p class="sec-sub">網路上查不到、要直接問飯店的事。可以打勾，進度會記在這台電腦的瀏覽器裡。</p>
+  <div class="check-grid" id="checks"></div>
+</section>
+
+<section class="block" id="sources">
+  <h2 class="sec-title" style="font-size:22px">資料來源</h2>
+  <div class="sources" id="srcs"></div>
+  <p style="font-size:12.5px;color:var(--muted)">照片皆取自各飯店官網，僅供內部參考。交通時間與計程車車資多為包車平台或部落格估算，非官方數字。</p>
+</section>
+
+</main>
+
+<footer>整理日期 2026/11/29 ・ 網路價格隨時變動，實際以飯店報價為準</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片">
+  <button class="x" aria-label="關閉">✕</button>
+  <button class="l" aria-label="上一張">‹</button>
+  <img alt="">
+  <div class="lb-cap"></div>
+  <button class="r" aria-label="下一張">›</button>
+</div>
+<button class="totop" id="totop" aria-label="回到頂端">↑</button>
+
+<script>
+const T = {
+  doc:'<span class="tag t-doc">文件</span>', web:'<span class="tag t-web">查證</span>',
+  est:'<span class="tag t-est">估</span>', tbc:'<span class="tag t-tbc">待確認</span>'
+};
+const TBC = '<span class="tbc">待確認</span>';
+const REGIONS = {
+  yilan:{name:'宜蘭',color:'var(--yilan)'}, chiayi:{name:'嘉義',color:'var(--chiayi)'},
+  tainan:{name:'台南',color:'var(--tainan)'}, kaohsiung:{name:'高雄',color:'var(--kaohsiung)'},
+  taoyuan:{name:'桃園（原文件）',color:'var(--taoyuan)'}
+};
+
+/* ---------------- HOTEL DATA ---------------- */
+const HOTELS = [
+{
+  id:'evergreen', region:'yilan', name:'長榮鳳凰酒店（礁溪）', en:'Evergreen Resort Hotel (Jiaosi)', stars:'★★★★★ 媒體多稱五星',
+  pitch:'離礁溪火車站約 300 公尺，有溫泉；中餐廳桌菜價格公開透明，預算最好掌握。',
+  contact:'宜蘭縣礁溪鄉健康路77號｜總機 03-910-0988｜訂房 03-910-0688｜<a href="https://jiaosi.evergreen-hotels.com/" target="_blank" rel="noopener">官網</a>',
+  imgs:[['yilan-evergreen-jiaosi-1.jpg','飯店外觀'],['yilan-evergreen-jiaosi-2.jpg','高級洋式客房'],['yilan-evergreen-jiaosi-3.jpg','鳳凰軒新宜蘭菜桌菜']],
+  kv:[['2 人房參考','平日 6,999（含早）'],['包廂桌菜','10 人 11,888 +10%'],['從板橋','台鐵 303 元・約 1.5 小時'],['車站→飯店','步行 300 公尺／免費接駁']],
+  calc:{wk:6999, we:null, bf:0, table:13077, move:606, conf:'中',
+    roomNote:'平日用旅展券「一泊一食」6,999（含雙人早）；假日加價待確認，暫以平日價計',
+    tableNote:'鳳凰軒 10 人席 11,888 +10%', moveNote:'台鐵自強 板橋⇄礁溪 303 × 2'},
+  cmp:{wk:'6,999 含早 '+T.web, we:TBC+'（週五、日旺日加價）', bf:'含早', pr:'鳳凰軒，每桌最多 10 人；包廂數 '+TBC, min:TBC, menu:'10 人 11,888 +10%', go:'台鐵 1:17–1:50＋步行 300m', grp:TBC+'（業務 02-7730-7888）', bundle:'可樂「台鐵＋一泊二食」4,899 起／人（至 12/30）'},
+  detail:`
+  <h5><span class="q">1</span>房型價錢</h5>
+  <ul>
+    <li>高級洋式客房（40㎡，一大床或兩小床，可住 2 大 2 小）：牌價 16,600 +10%。${T.web}</li>
+    <li>2026 秋季旅展「高級洋式 平日一泊一食」券 <b>6,999</b>（含雙人早餐）；週五、週日算旺日要加價，金額 ${TBC}。</li>
+    <li>比價網曾見最低 5,270（2025/12 快照，只能參考）。單獨加購早餐價 ${TBC}。</li>
+  </ul>
+  <h5><span class="q">2</span>餐廳包廂｜鳳凰軒新宜蘭菜</h5>
+  <ul>
+    <li>每桌最多 <b>10 人</b>，全預約制，週一公休；用餐前一天要付訂金。</li>
+    <li><b>桌菜</b>（+10%）：4 人 4,888／6 人 7,688／8 人 9,688／<b>10 人 11,888</b>。20 人兩桌約 26,154（含服務費）。</li>
+    <li>包廂間數、低消、兩桌能否同一間：${TBC}（03-910-0988 分機 2806）。</li>
+  </ul>
+  <h5><span class="q">3</span>交通（板橋出發）</h5>
+  <ul>
+    <li><b>台鐵</b>：板橋→礁溪 自強號 303 元（1:17–1:50）、區間車 195 元；礁溪站步行約 300 公尺。</li>
+    <li><b>飯店接駁</b>：房客免費，07:15–21:45 每半小時一班，前一天預約。</li>
+    <li><b>客運</b>：葛瑪蘭 1915 板橋→礁溪 119／145 元，礁溪轉運站步行約 5 分。</li>
+    <li><b>自駕</b>：國 5 頭城交流道，官方寫從台北約 60 分；假日易塞車。</li>
+  </ul>
+  <h5><span class="q">4</span>團體優惠</h5>
+  <ul><li>台北業務處 02-7730-7888、service@phxevergreen.com.tw，有承辦企業獎勵旅遊。團體價 ${TBC}。</li></ul>
+  <h5><span class="q">5</span>交通套票</h5>
+  <ul><li>可樂旅遊「台鐵自強號＋一泊二食」二日自由行每人 4,899 起（台北／板橋出發、2 人成行），<b>出發日到 2026/12/30</b>，2027 年 ${TBC}。</li></ul>`
+},
+{
+  id:'silksyilan', region:'yilan', name:'蘭城晶英酒店', en:'Silks Place Yilan', stars:'★★★★★ 業界一般稱五星',
+  pitch:'宜蘭市中心，步行到宜蘭火車站約 10 分；紅樓中餐廳的櫻桃鴨很有名。',
+  contact:'宜蘭市民權路二段36號｜訂房 0800-35-1234｜總機 03-935-1000｜<a href="https://www.silksplace-yilan.com.tw/" target="_blank" rel="noopener">官網</a>',
+  imgs:[['yilan-silks-yilan-1.jpg','大廳'],['yilan-silks-yilan-2.jpg','精緻客房'],['yilan-silks-yilan-3.jpg','紅樓中餐廳']],
+  kv:[['2 人房參考','11,699 +10% 起（含早）'],['包廂桌菜','10 人特餐約 12,800–13,200'],['從板橋','台鐵 327 元・約 1.5 小時'],['車站→飯店','步行約 10 分／免費接駁']],
+  calc:{wk:12869, we:16469, bf:0, table:14300, move:654, conf:'中',
+    roomNote:'「就享住蘭城」11,699 +10%（含早）；假日以住宿券「週六 +3,600」推估',
+    tableNote:'紅樓 10 人精選特餐約 13,000 +10%（網路文章數字）', moveNote:'台鐵自強 板橋⇄宜蘭 327 × 2'},
+  cmp:{wk:'12,869 含早 '+T.web, we:'約 16,469 '+T.est, bf:'含早', pr:'紅樓，每桌最多 10 人；包廂數 '+TBC, min:TBC, menu:'10 人特餐 12,800／13,200（第三方）', go:'台鐵 1:19–1:45＋步行 10 分', grp:TBC+'（業務 03-910-1006）', bundle:'晶采自駕遊（3天2夜以上免費開 BMW）'},
+  detail:`
+  <h5><span class="q">1</span>房型價錢</h5>
+  <ul>
+    <li>精緻客房（一大床）／精緻雙人房（兩小床）：牌價 20,800（含稅、服務費），2 人。${T.web}</li>
+    <li>官方專案「就享住蘭城」每房 <b>11,699 +10% 起，含蘭城百匯早餐</b>，2026/8/29–2027/6/30（排除 2027/2/4–2/10 春節）。平假日差價 ${TBC}。</li>
+    <li>參考住宿券條款：週一至四不加價；週五、週日 +1,800；週六 +3,600。</li>
+    <li>單獨加購早餐 ${TBC}（官方只列「加床含一客早餐 2,200」）。</li>
+  </ul>
+  <h5><span class="q">2</span>餐廳包廂｜紅樓中餐廳</h5>
+  <ul>
+    <li>每桌最多 <b>10 人</b>（含嬰幼兒），超過要分桌、分開訂位。</li>
+    <li>假日每 4 人要點一套精選特餐；平日可單點。</li>
+    <li>10 人精選特餐：網路文章寫 12,800 和 13,200 兩個數字 ${T.est}。</li>
+    <li>包廂間數、低消 ${TBC}（訂位 03-910-1011）。</li>
+  </ul>
+  <h5><span class="q">3</span>交通（板橋出發）</h5>
+  <ul>
+    <li><b>台鐵</b>：板橋→宜蘭 自強號 327 元（1:19–1:45）、區間車 211 元；宜蘭站步行約 10 分，或飯店免費接駁（入住前 3 天預約）。</li>
+    <li><b>客運</b>：葛瑪蘭 1915 板橋→宜蘭 142／176 元。</li>
+    <li><b>自駕</b>：國 5 宜蘭交流道，約 60–75 分 ${T.est}；假日雪隧易塞。</li>
+  </ul>
+  <h5><span class="q">4</span>團體優惠</h5>
+  <ul><li>業務專線 03-910-1006。團體價 ${TBC}。</li></ul>
+  <h5><span class="q">5</span>交通套票</h5>
+  <ul><li>晶華 × BMW「晶采自駕遊」：住三天兩夜以上可免費開車（限本國籍）。沒有火車＋住宿套裝。</li></ul>`
+},
+{
+  id:'niceprince', region:'chiayi', name:'嘉義耐斯王子大飯店', en:'Nice Prince Hotel', stars:'★★★★★ 官網：嘉義唯一五星認證',
+  pitch:'嘉義唯一五星；5 樓有多間獨立宴會室，20 人一廳或兩桌都可行；持當日高鐵票免費搭 BRT。',
+  contact:'嘉義市東區忠孝路600號｜總機 05-277-1999｜訂房 05-278-7757｜訂席 05-310-7706｜<a href="https://www.niceprincehotel.com.tw" target="_blank" rel="noopener">官網</a>',
+  imgs:[['chiayi-niceprince-1.jpg','大廳'],['chiayi-niceprince-2.jpg','高級客房'],['chiayi-niceprince-3.jpg','阿里山宴會廳']],
+  kv:[['2 人房參考','訂房網約 3,100–3,200'],['包廂桌菜','每桌 8,800 起'],['從板橋','高鐵 1,050 元・約 1–1.5 小時'],['高鐵站→飯店','計程車 25 分／BRT 40 分']],
+  calc:{wk:3200, we:null, bf:0, table:9680, move:2100, conf:'低',
+    roomNote:'訂房網高級客房約 3,100–3,200；早餐是否含待確認（未計）；假日價待確認，暫以平日價計',
+    tableNote:'官網「每桌 8,800 起」+10%（服務費待確認）', moveNote:'高鐵 板橋⇄嘉義 1,050 × 2（BRT 持高鐵票免費）'},
+  cmp:{wk:'約 3,200 '+T.web, we:TBC, bf:TBC, pr:'阿里山中餐廳「各式大小獨立包廂」；5F 32 坪廳 ×4', min:TBC, menu:'每桌 8,800 起', go:'高鐵 1:05–1:35＋計程車 25 分', grp:'商務合約募集中，折扣 '+TBC, bundle:TBC},
+  detail:`
+  <h5><span class="q">1</span>房型價錢</h5>
+  <ul>
+    <li>高級客房（7–9 坪，一大床或兩小床，1–2 人）：官網定價 6,800 +10% 起。</li>
+    <li>訂房網（Kayak）：高級客房約 <b>3,096–3,191</b>，豪華客房約 5,221–5,623。${T.web}</li>
+    <li>Kayak 平均：平日 5,822、週末 4,881（平日反而較貴，僅供參考）。</li>
+    <li>早餐是否含在房價、加購價：${TBC}。全館 245 間客房。</li>
+  </ul>
+  <h5><span class="q">2</span>餐廳包廂｜阿里山中餐廳／宴會廳</h5>
+  <ul>
+    <li>官網寫有「各式大小獨立包廂」，餐飲每桌 <b>8,800 起</b>。</li>
+    <li>5 樓 4 間約 32 坪的廳（501 玉山櫻、502 吉野櫻、503 八重櫻、505 高砂櫻），3 間 10–12 坪（506 櫻花、507 神木、508 羅山）。32 坪推估放兩桌沒問題 ${T.est}。</li>
+    <li>尾牙春酒專案受理到 2027/3/31。包廂低消、10 人桌菜價 ${TBC}。</li>
+  </ul>
+  <h5><span class="q">3</span>高鐵嘉義站 → 飯店</h5>
+  <ul>
+    <li><b>計程車</b>：3 號出口，約 25 分、約 450 元。</li>
+    <li><b>BRT 7212</b>：2 號出口，約 40 分到後湖站，步行 5 分；<b>持當日高鐵票免費</b>。</li>
+    <li>台鐵嘉義站：轉市區公車紅線約 10 分。飯店無接駁車；遊覽車可停 1 樓廣場，房客免費停車。</li>
+  </ul>
+  <h5><span class="q">4</span>團體優惠</h5>
+  <ul><li>官網「商務住宿合約募集中」，折扣未公開。洽詢 05-277-1999 分機 6116–6118。</li></ul>
+  <h5><span class="q">5</span>高鐵套票</h5>
+  <ul><li>${TBC}</li></ul>`
+},
+{
+  id:'maison', region:'chiayi', name:'兆品酒店 嘉義', en:'Maison de Chine Chiayi', stars:'★★★★ 觀光署評鑑四星',
+  pitch:'文化路夜市商圈，離台鐵嘉義站約 5 分鐘車程；春酒桌菜價格公開、免服務費。',
+  contact:'嘉義市西區文化路257號｜05-229-3998｜<a href="https://chiayi.maisondechinehotel.com/tw/" target="_blank" rel="noopener">官網</a>',
+  imgs:[['chiayi-maisondechine-1.jpg','VIP Lounge 公共空間'],['chiayi-maisondechine-2.jpg','經典客房（兩小床）'],['chiayi-maisondechine-3.jpg','兆慶廳宴會圓桌']],
+  kv:[['2 人房參考','平日均 2,955／週末均 4,589'],['包廂桌菜','10 人 8,000／10,000／12,000'],['從板橋','高鐵 1,050 元・約 1–1.5 小時'],['高鐵站→飯店','接駁車約 30 分（250 元）']],
+  calc:{wk:2955, we:4589, bf:0, table:10000, move:2600, conf:'低',
+    roomNote:'Kayak 平日均 2,955／週末均 4,589；早餐是否含待確認（未計）',
+    tableNote:'春酒桌菜中間方案 10,000（免服務費）；滿 5 桌才有獨立場地', moveNote:'高鐵 1,050 × 2 ＋ 飯店接駁 250 × 2'},
+  cmp:{wk:'約 2,955 '+T.web, we:'約 4,589 '+T.web, bf:TBC, pr:'兆慶廳有「廂房」，數量 '+TBC+'；滿 5 桌才有獨立場地', min:TBC, menu:'8,000／10,000／12,000（免服務費）', go:'高鐵＋接駁車約 30 分', grp:TBC, bundle:'聯票限起訖含「左營」，板橋出發不適用'},
+  detail:`
+  <h5><span class="q">1</span>房型價錢</h5>
+  <ul>
+    <li>適合 2 人：經典客房－兩小床、豪華客房－兩小床。官網採浮動報價。</li>
+    <li>訂房網（Kayak）約 1,727–3,279；<b>平日平均 2,955、週末平均 4,589</b>。${T.web}</li>
+    <li>客房頁有列早餐人數，但是否含在房價內、加購價：${TBC}。全館 185 間，屬雲朗觀光集團。</li>
+  </ul>
+  <h5><span class="q">2</span>餐廳包廂｜2F 兆慶廳</h5>
+  <ul>
+    <li>中餐廳兼宴會廳，官網註明有「廂房」；廂房數、容納人數 ${TBC}。</li>
+    <li><b>春酒尾牙桌菜</b>：每桌 10 人 8,000／10,000／12,000，<b>免收服務費</b>，附果汁暢飲，到 2027/2/28。</li>
+    <li>注意：<b>滿 5 桌才提供獨立場地</b>；B1 嘉怡廳（31 坪會議室）可當 20 人獨立場地，需另外詢問。</li>
+  </ul>
+  <h5><span class="q">3</span>高鐵嘉義站 → 飯店</h5>
+  <ul>
+    <li><b>飯店接駁</b>：約 30 分，每人單程 250 元，前一天預約；官網直訂連住 2 晚以上可免費單程。</li>
+    <li><b>BRT 7211／7212</b>：到嘉義火車站約 20–40 分、約 50 元，再轉車。</li>
+    <li>台鐵嘉義站：約 5 分鐘，有免費接駁（預約）。房客免費停車 80 格。</li>
+  </ul>
+  <h5><span class="q">4</span>團體優惠</h5>
+  <ul><li>${TBC}。業務：台北 02-2998-6788、中區 04-2328-5561。</li></ul>
+  <h5><span class="q">5</span>高鐵套票</h5>
+  <ul><li>「高鐵飯店聯票」冬季專案到 2027/2/28：平日房價 92 折含早、高鐵 95 折；但<b>起訖站之一必須是左營</b>，從板橋到嘉義不適用。</li></ul>`
+},
+{
+  id:'silkstainan', region:'tainan', name:'台南晶英酒店', en:'Silks Place Tainan', stars:'★★★★★ 業界一般稱五星',
+  pitch:'中西區小西門，近林百貨、國華街；房型大、適合 2–5 人；有免費 H31 接駁公車到高鐵站。',
+  contact:'台南市中西區和意路1號｜總機 06-213-6290｜訂房 06-390-3000｜<a href="https://tainan.silksplace.com" target="_blank" rel="noopener">官網</a>',
+  imgs:[['tainan-silks-1.jpg','建築外觀與泳池露台'],['tainan-silks-2.jpg','海東客房'],['tainan-silks-3.jpg','晶英軒包廂']],
+  kv:[['2 人房參考','平日均 5,247／週末均 9,415'],['包廂桌菜','晶英軒包廂 '+TBC],['從板橋','高鐵 1,320 元・約 1.2–1.9 小時'],['高鐵站→飯店','計程車 25–33 分／H31 40 分']],
+  calc:{wk:5247, we:9415, bf:660, table:18480, move:2640, conf:'低',
+    roomNote:'Kayak 均價（不含早）＋早餐約 660／人（第三方參考）',
+    tableNote:'晶英軒包廂平日低消待確認，暫以春節包廂低消 16,800 +10% 計', moveNote:'高鐵 板橋⇄台南 1,320 × 2（H31 免費）'},
+  cmp:{wk:'均價 5,247 不含早 '+T.web, we:'均價 9,415 '+T.web, bf:TBC+'（參考 660）', pr:'晶英軒「多間獨立包廂」；人數 '+TBC, min:TBC+'（春節 16,800 +10%／桌）', menu:'宴會廳 9,900／12,900 +10% 起（至少 6 桌）', go:'高鐵 1:14–1:52＋計程車 25–33 分', grp:TBC, bundle:'加購高鐵 55 折起，至 12/31'},
+  detail:`
+  <h5><span class="q">1</span>房型價錢</h5>
+  <p>各房型平日／假日定價：${TBC}。目前查到的專案與行情：</p>
+  <div class="mini"><table><thead><tr><th>方案</th><th>房型</th><th>早餐</th><th class="num">價格</th><th>期間</th></tr></thead><tbody>
+    <tr><td>「法老」專案</td><td>海東客房 12 坪</td><td>不含</td><td class="num">4,699 起</td><td>入住至 2027/1/8</td></tr>
+    <tr><td>「台江」專案</td><td>小西門套房 16 坪</td><td>含</td><td class="num">9,999 起</td><td>指定日（如 1/8、1/9）</td></tr>
+    <tr><td>春節專案</td><td>—</td><td>不含／含</td><td class="num">10,300／10,800 +10%</td><td>2027/2/6–2/8</td></tr>
+    <tr><td>Kayak 均價</td><td>—</td><td>—</td><td class="num">平日 5,247／週末 9,415</td><td>近期</td></tr>
+  </tbody></table></div>
+  <ul><li>海東客房 12 坪：一大床 3 人、兩中床 5 人、兩小床 3 人。早餐加購 ${TBC}（官網：ROBIN'S 自助早餐僅限房客；第三方寫 660）。</li></ul>
+  <h5><span class="q">2</span>餐廳包廂｜晶英軒（粵菜＋台菜）</h5>
+  <ul>
+    <li>官網只寫「多間獨立包廂」；包廂數、每間人數、平日低消 ${TBC}（06-390-3020）。春節包廂低消每桌 16,800 +10%（參考）。</li>
+    <li>套餐（+10%）：烤鴨宴 4 人 4,588／6 人 6,588／8 人 8,588；平日午間 2 人 1,380／4 人 2,280。可單點。</li>
+    <li>宴會廳尾牙春酒（至 2027/3/31）：平日 9,900、假日 12,900 +10% 起，<b>至少 6 桌</b>，20 人桌數不夠。</li>
+  </ul>
+  <h5><span class="q">3</span>高鐵台南站 → 飯店</h5>
+  <ul>
+    <li><b>計程車</b>：約 12 km、25–33 分、約 300 元。</li>
+    <li><b>免費接駁公車 H31</b>：2 號出口，約 40 分到小西門站，步行 5 分。</li>
+    <li><b>沙崙線</b>：到台南站約 22–25 分，再轉公車到小西門站。台南站地下化預計 2026/12 通車，動線可能改變。</li>
+  </ul>
+  <h5><span class="q">4</span>團體優惠</h5>
+  <ul><li>${TBC}。訂房組 06-390-3000，或總機 06-213-6290 轉業務部。</li></ul>
+  <h5><span class="q">5</span>高鐵套票</h5>
+  <ul>
+    <li>官網訂房加購高鐵指定車次 <b>55 折起</b>（雙人台北–台南來回最多省 2,440）；疏運期 95 折。${T.doc}</li>
+    <li>屬高鐵「指定車次優惠自由選」，<b>到 2026/12/31</b>，2027/1 是否延續 ${TBC}。</li>
+  </ul>`
+},
+{
+  id:'banyan', region:'tainan', name:'台南禧榕軒大飯店', en:'Grand Banyan Hotel', stars:'星級 待確認',
+  pitch:'台南火車站前，步行 5–7 分鐘；高鐵聯票專案涵蓋 1–2 月；尾牙桌菜價格公開。',
+  contact:'台南市北區成功路28號｜訂房 06-222-2188｜宴會 06-223-3678｜<a href="https://www.grandbanyanhotel.com/" target="_blank" rel="noopener">官網</a>',
+  imgs:[['tainan-grand-banyan-1.jpg','大廳櫃檯'],['tainan-grand-banyan-2.jpg','經典雙人房'],['tainan-grand-banyan-3.jpg','禧榕軒宴會廳']],
+  kv:[['2 人房參考','聯票專案 5,000／6,500（含早）'],['包廂桌菜','10 人 11,999 +10% 起'],['從板橋','高鐵 1,320 元＋沙崙線'],['高鐵站→飯店','沙崙線＋步行 30–35 分']],
+  calc:{wk:5000, we:6500, bf:0, table:13199, move:2640, conf:'中',
+    roomNote:'高鐵聯票專案 雅緻三人房 5,000／6,500（含早；團體能否用待確認）',
+    tableNote:'尾牙春酒「揚羊得意」11,999 +10%', moveNote:'高鐵 板橋⇄台南 1,320 × 2（另加沙崙線小額車資）'},
+  cmp:{wk:'5,000 含早 '+T.web, we:'6,500 含早 '+T.web, bf:TBC+'（650 或 715）', pr:'宴會廳每桌 10 人；百鴦花園 12 人包廂', min:TBC, menu:'11,999／13,999／16,999 +10%', go:'高鐵＋沙崙線＋步行 30–35 分', grp:TBC+'（專案皆團體不適用）', bundle:'聯票 55 折，12/01–2/28 ✔ 但團體不適用'},
+  detail:`
+  <h5><span class="q">1</span>房型價錢</h5>
+  <p>文件上的 11,800–28,800 +10% 是<b>牌價</b>，實際賣價低很多。</p>
+  <div class="mini"><table><thead><tr><th>房型</th><th class="num">牌價 ${T.doc}</th><th class="num">高鐵聯票專案（含早）平日／假日／連假 ${T.web}</th></tr></thead><tbody>
+    <tr><td>經典客房</td><td class="num">11,800</td><td class="num">—</td></tr>
+    <tr><td>經典行政客房</td><td class="num">13,800</td><td class="num">—</td></tr>
+    <tr><td>豪華客房／雅緻雙人房</td><td class="num">14,800</td><td class="num">—</td></tr>
+    <tr><td>雅緻三人房</td><td class="num">16,800</td><td class="num">5,000／6,500／7,500</td></tr>
+    <tr><td>豪華家庭房</td><td class="num">20,800</td><td class="num">6,000／7,500／8,500</td></tr>
+    <tr><td>榕廷家庭房</td><td class="num">22,800</td><td class="num">6,300／7,800／8,800</td></tr>
+    <tr><td>榕廷行政家庭房／和風家庭房</td><td class="num">24,800</td><td class="num">—</td></tr>
+    <tr><td>尊爵套房</td><td class="num">28,800</td><td class="num">—</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>不含早房價 ${TBC}；早餐加購 ${TBC}（650 或 715）。</li>
+    <li>「驛前漫遊」含早專案（經典客房 4,099 起）只到 2026/12/31，1 月不能用。</li>
+  </ul>
+  <h5><span class="q">2</span>餐廳包廂／宴會廳</h5>
+  <ul>
+    <li>禧榕軒宴會廳（2F，139 坪，可分 A／B 區）：供應桌菜；最少桌數 ${TBC}。</li>
+    <li><b>尾牙春酒「揚羊得意」</b>（2026/11/1–2027/3/31，每桌 10 人）：11,999（柳橙汁暢飲）／13,999（＋紅酒 1 瓶）／16,999（＋威士忌 1 瓶），皆 +10%。</li>
+    <li>百鴦花園餐廳（2F）：可單點，有 <b>12 人</b>獨立包廂（OpenTable，未核實）。包廂低消 ${TBC}。</li>
+  </ul>
+  <h5><span class="q">3</span>高鐵台南站 → 飯店</h5>
+  <ul>
+    <li><b>計程車</b>：約 11 km、31–38 分、約 300 元。</li>
+    <li><b>台鐵沙崙線</b>：到台南站約 23–24 分＋步行 5–7 分，合計 30–35 分（不含等車）。官網沒有接駁車。</li>
+  </ul>
+  <h5><span class="q">4</span>團體優惠</h5>
+  <ul><li>${TBC}。官網專案都寫「旅行社、團體不適用」。訂房 06-222-2188、rsvn@grandbanyanhotel.com。</li></ul>
+  <h5><span class="q">5</span>高鐵套票</h5>
+  <ul><li>「相約同行．美好成行」：入住 <b>2026/12/01–2027/02/28</b>，加購指定車次高鐵最低 55 折；但必須加購高鐵、數量有限、<b>團體不適用</b>。公司團體能否使用 ${TBC}。</li></ul>`
+},
+{
+  id:'intercontinental', region:'kaohsiung', name:'高雄洲際酒店', en:'InterContinental Kaohsiung', stars:'★★★★★ IHG 國際品牌',
+  pitch:'目前唯一確認有 20 人單一包廂（湛露「涵閣」）；捷運紅線直達，緊鄰三多商圈、亞洲新灣區。',
+  contact:'高雄市前鎮區新光路33號｜總機 07-339-1888｜reservations@ickaohsiung.com｜<a href="https://ickaohsiung.com/" target="_blank" rel="noopener">官網</a>',
+  imgs:[['kaohsiung-intercontinental-1.jpg','酒店外觀夜景'],['kaohsiung-intercontinental-2.jpg','客房'],['kaohsiung-intercontinental-3.jpg','湛露中餐廳']],
+  kv:[['2 人房參考','平日含早 7,500–8,800'],['包廂','涵閣 20 人・低消 38,000'],['從板橋','高鐵 1,460 元・約 1.5–2 小時'],['高鐵站→飯店','捷運 20 分＋步行 5 分']],
+  calc:{wk:8150, we:10800, bf:0, table:29577, move:2920, conf:'中',
+    roomNote:'文件估算：經典客房含早區間中間值（7,500–8,800／9,800–11,800）',
+    tableNote:'湛露桌菜 A 款 26,888 +10%（或 20 人涵閣，晚餐低消 38,000）', moveNote:'高鐵 板橋⇄左營 1,460 × 2（另加捷運車資）'},
+  cmp:{wk:'7,500–8,800 含早 '+T.doc, we:'9,800–11,800 含早 '+T.doc, bf:'880 +10%', pr:'湛露 12 人 ×3、<b>20 人 ×1</b>', min:'12,000–38,000', menu:'26,888／36,888 +10%', go:'高鐵 1:26–2:06＋捷運 25 分', grp:TBC, bundle:'自辦聯票已結束；可樂高鐵假期至 12/31'},
+  detail:`
+  <h5><span class="q">1</span>房型價錢（每晚）</h5>
+  <div class="mini"><table><thead><tr><th>房型</th><th class="num">平日不含早</th><th class="num">平日含早</th><th class="num">假日不含早</th><th class="num">假日含早</th></tr></thead><tbody>
+    <tr><td>經典客房（2 人）${T.doc}</td><td class="num">6,200–7,500</td><td class="num">7,500–8,800</td><td class="num">8,500–10,200</td><td class="num">9,800–11,800</td></tr>
+    <tr><td>豪華／港灣海景房（2 人）${T.doc}</td><td class="num">7,200–8,600</td><td class="num">8,500–9,900</td><td class="num">9,500–11,500</td><td class="num">10,800–13,200</td></tr>
+    <tr><td>豪華雅緻房 雙中床（4 人）${T.web}</td><td colspan="4">2026 冬季專案 10,999 起（含 4 人早）；平假日 ${TBC}</td></tr>
+    <tr><td>開放式／雙臥套房 ${T.doc}</td><td colspan="2" class="num">平日 12,000–22,000</td><td colspan="2" class="num">假日 15,500–28,000</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>早餐加購 880 +10%／人。官網沒有 2027/1 公開房價，文件價格當估算。</li>
+    <li>官網優惠：連住 5 晚最低 75 折；IHG 會員提前 5 天最低 83 折。</li>
+  </ul>
+  <h5><span class="q">2</span>餐廳包廂｜湛露中餐廳</h5>
+  <div class="mini"><table><thead><tr><th>包廂</th><th>人數</th><th class="num">平日午餐低消</th><th class="num">平日晚餐／假日低消</th></tr></thead><tbody>
+    <tr><td>雲閣（6.8 坪）</td><td>12</td><td class="num">12,000</td><td class="num">18,000</td></tr>
+    <tr><td>霖閣（7 坪）</td><td>12</td><td class="num">12,000</td><td class="num">18,000</td></tr>
+    <tr><td>涓閣（8 坪，獨立洗手間）</td><td>12</td><td class="num">14,000</td><td class="num">20,000</td></tr>
+    <tr><td><b>涵閣（25 坪，獨立洗手間）</b></td><td><b>20</b></td><td class="num">25,000</td><td class="num"><b>38,000</b></td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>桌菜（10 人）：A 款 26,888 +10%、B 款 36,888 +10%；加人每位 2,688／3,688。單點：商業午餐 1,680 起、個人套餐 2,080 起。</li>
+    <li>未達低消的差額收「場地使用費」；開瓶費 葡萄酒 500、烈酒 1,000。</li>
+  </ul>
+  <h5><span class="q">3</span>高鐵左營站 → 飯店</h5>
+  <ul>
+    <li><b>計程車</b>：約 11 km、26–27 分、約 400 元。</li>
+    <li><b>捷運紅線</b>：左營→三多商圈站 8 站約 20 分，步行 5 分。</li>
+  </ul>
+  <h5><span class="q">4</span>團體優惠</h5>
+  <ul><li>${TBC}。總機 07-339-1888 轉業務部。大宴會廳劇院式最多 456 人。</li></ul>
+  <h5><span class="q">5</span>高鐵套票</h5>
+  <ul>
+    <li>飯店自辦聯票（2026 冬季 7 折、春季 78 折）<b>都已結束</b>。</li>
+    <li>可樂旅遊「高鐵假期」洲際二日：台北出發每人 4,460 起（含高鐵來回＋1 晚＋早餐），<b>到 2026/12/31</b>。</li>
+  </ul>`
+},
+{
+  id:'cozzi', region:'taoyuan', name:'COZZI Blu 和逸飯店 桃園館', en:'Hotel COZZI Blu Taoyuan', stars:'星級 待確認',
+  pitch:'原文件的候選。高鐵桃園站步行 10–15 分；但桃園不在這次的目標地區。',
+  contact:'桃園市中壢區春德路101號｜訂房 03-273-7699｜逸薈軒 03-273-7696｜<a href="https://cozzi.cathayhotel.com.tw/cozzi/blu" target="_blank" rel="noopener">官網</a>',
+  imgs:[['taoyuan-cozzi-blu-1.jpg','Cozzi Market 自助餐廳'],['taoyuan-cozzi-blu-2.jpg','客房'],['taoyuan-cozzi-blu-3.jpg','逸薈軒中餐廳']],
+  kv:[['2 人房參考','平日含早 4,800–5,600'],['包廂','每桌 10 人・低消 18,800'],['從板橋','高鐵 130 元・約 12 分'],['高鐵站→飯店','步行 10–15 分']],
+  calc:{wk:5200, we:7900, bf:0, table:20680, move:260, conf:'中',
+    roomNote:'文件估算：舒適客房含早區間中間值（4,800–5,600／7,200–8,600）',
+    tableNote:'逸薈軒包廂低消 18,800 +10%', moveNote:'高鐵 板橋⇄桃園 130 × 2'},
+  cmp:{wk:'4,800–5,600 含早 '+T.doc, we:'7,200–8,600 含早 '+T.doc, bf:'770', pr:'逸薈軒每桌 10 人；1 月週五～日小包廂已滿', min:'18,800 +服務費', menu:'平日 '+TBC+'（除夕 39,800）', go:'高鐵 12 分＋步行 10–15 分', grp:TBC, bundle:'可樂高鐵假期至 12/31'},
+  detail:`
+  <h5><span class="q">1</span>房型價錢（每晚）</h5>
+  <div class="mini"><table><thead><tr><th>房型</th><th class="num">平日不含早</th><th class="num">平日含早</th><th class="num">假日不含早</th><th class="num">假日含早</th></tr></thead><tbody>
+    <tr><td>舒適客房（2 人）${T.doc}</td><td class="num">3,900–4,600</td><td class="num">4,800–5,600</td><td class="num">6,200–7,500</td><td class="num">7,200–8,600</td></tr>
+    <tr><td>和逸客房（4 人）${T.doc}</td><td class="num">5,500–6,500</td><td class="num">6,800–7,900</td><td class="num">8,500–9,800</td><td class="num">9,800–11,500</td></tr>
+    <tr><td>景隅客房／套房 ${T.doc}</td><td class="num tbc">待確認</td><td class="num">7,500–12,000 起</td><td class="num tbc">待確認</td><td class="num">11,000–16,000 起</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>早餐：官網 700 +10% ＝ <b>770／人</b>（文件寫的上限 847 查無依據）。</li>
+    <li>「Hello, 2027」會員專案：<b>12/03 前下訂</b>，入住 2027/1/6–12/30，最低 65 折，不含早。</li>
+  </ul>
+  <h5><span class="q">2</span>餐廳包廂｜逸薈軒</h5>
+  <ul>
+    <li><b>1 月小包廂週五、六、日已售完</b>，建議週四晚或週日。${T.doc}</li>
+    <li>包廂每桌 10 人，低消 18,800（另加服務費）；包廂數 ${TBC}。</li>
+    <li>單點每道約 280–4,800 +10%；平日桌菜價 ${TBC}（除夕全桌 39,800 +10%）。</li>
+  </ul>
+  <h5><span class="q">3</span>高鐵桃園站 → 飯店</h5>
+  <ul><li>步行約 800 m、10–15 分（7 號出口穿過華泰名品城）；或搭飯店接駁車（每 30 分一班，可預約）。</li></ul>
+  <h5><span class="q">4</span>團體優惠</h5>
+  <ul><li>${TBC}。03-273-7699、reservations.blu@hotelcozzi.com。</li></ul>
+  <h5><span class="q">5</span>交通套票</h5>
+  <ul><li>可樂旅遊高鐵假期到 2026/12/31；飯店聯票 ${TBC}。從新北出發車程短，套票省得有限。</li></ul>`
+}
+];
+
+/* ---------------- UTIL ---------------- */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const fmt = n => Math.round(n).toLocaleString('zh-TW');
+const PRINT = /print/.test(location.search);
+const store = {
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
+/* ---------------- THEME ---------------- */
+(function(){
+  if(PRINT){ document.documentElement.dataset.theme='light'; return; }
+  const saved = store.get('trip-theme'); if(saved) document.documentElement.dataset.theme = saved;
+  $('#themeBtn').addEventListener('click',()=>{
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    const nxt = cur==='dark'?'light':'dark';
+    document.documentElement.dataset.theme = nxt; store.set('trip-theme',nxt);
+  });
+})();
+
+/* ---------------- CARDS ---------------- */
+function renderCards(){
+  $('#cards').innerHTML = HOTELS.map(h=>{
+    const r = REGIONS[h.region];
+    return `<article class="hcard reveal" id="h-${h.id}" data-region="${h.region}" style="--rc:${r.color}">
+      <div class="gallery" tabindex="0" data-id="${h.id}" aria-label="${h.name} 照片，點擊放大">
+        ${h.imgs.map((m,i)=>`<img src="images/${m[0]}" alt="${h.name}｜${m[1]}" loading="lazy" class="${i?'':'on'}">`).join('')}
+        <span class="rbadge">${r.name}</span>
+        ${h.region==='taoyuan'?'<span class="note-badge">不在目標地區</span>':''}
+        <div class="cap">${h.imgs[0][1]}</div>
+        <button class="nav-btn prev" aria-label="上一張">‹</button><button class="nav-btn next" aria-label="下一張">›</button>
+        <div class="dots">${h.imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+      </div>
+      <div class="hbody">
+        <div class="headgrp">
+        <div class="thumbs">${h.imgs.map(m=>`<figure><img src="images/${m[0]}" alt=""><figcaption>${m[1]}</figcaption></figure>`).join('')}</div>
+        <div class="stars">${h.stars}</div>
+        <h3>${h.name}</h3>
+        <div class="en">${h.en}</div>
+        <p class="pitch">${h.pitch}</p>
+        <div class="kv">${h.kv.map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('')}</div>
+        </div>
+        <div class="contact">${telify(h.contact)}</div>
+        <details class="more"${PRINT?' open':''}><summary><span class="chev">▸</span> 完整資料（5 個問題）</summary>
+          <div class="more-body">${h.detail}</div>
+        </details>
+      </div>
+    </article>`;
+  }).join('');
+
+  $$('.gallery').forEach(g=>{
+    const imgs = $$('img',g), dots = $$('.dots i',g), cap = $('.cap',g);
+    const h = HOTELS.find(x=>x.id===g.dataset.id);
+    let i = 0, timer;
+    const go = n => { i = (n+imgs.length)%imgs.length;
+      imgs.forEach((im,k)=>im.classList.toggle('on',k===i)); dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+      cap.textContent = h.imgs[i][1]; };
+    $('.prev',g).addEventListener('click',e=>{e.stopPropagation();go(i-1)});
+    $('.next',g).addEventListener('click',e=>{e.stopPropagation();go(i+1)});
+    g.addEventListener('click',()=>{ if(g.dataset.swiped)return; clearInterval(timer);openLB(h,i)});
+    swipe(g,()=>go(i+1),()=>go(i-1));
+    g.addEventListener('keydown',e=>{ if(e.key==='ArrowRight')go(i+1); if(e.key==='ArrowLeft')go(i-1); if(e.key==='Enter')openLB(h,i); });
+    g.addEventListener('mouseenter',()=>{clearInterval(timer);timer=setInterval(()=>go(i+1),2600)});
+    g.addEventListener('mouseleave',()=>clearInterval(timer));
+  });
+}
+
+const telify = s => s.replace(/(?<![\d-])(0\d{1,3}-\d{2,4}-\d{3,4})(?![\d-])/g, m=>`<a class="tel-link" href="tel:${m.replace(/-/g,'')}">${m}</a>`);
+function swipe(el, onL, onR){ let x0=null,y0=0; el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  el.addEventListener('touchend',e=>{ if(x0==null)return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){ el.dataset.swiped='1'; setTimeout(()=>delete el.dataset.swiped,400); dx<0?onL():onR(); } },{passive:true}); }
+
+/* ---------------- LIGHTBOX ---------------- */
+let LB = {h:null,i:0};
+function openLB(h,i){ LB={h,i}; showLB(); $('#lb').classList.add('open'); $('#lb .x').focus(); }
+function showLB(){ const m = LB.h.imgs[LB.i]; $('#lb img').src='images/'+m[0]; $('#lb img').alt=LB.h.name+'｜'+m[1];
+  $('#lb .lb-cap').textContent = `${LB.h.name}｜${m[1]}（${LB.i+1}/${LB.h.imgs.length}）`; }
+function stepLB(d){ LB.i=(LB.i+d+LB.h.imgs.length)%LB.h.imgs.length; showLB(); }
+$('#lb .x').onclick=()=>$('#lb').classList.remove('open');
+swipe($('#lb'),()=>stepLB(1),()=>stepLB(-1));
+$('#lb .l').onclick=()=>stepLB(-1); $('#lb .r').onclick=()=>stepLB(1);
+$('#lb').addEventListener('click',e=>{ if(e.target.id==='lb') $('#lb').classList.remove('open'); });
+document.addEventListener('keydown',e=>{ if(!$('#lb').classList.contains('open'))return;
+  if(e.key==='Escape')$('#lb').classList.remove('open'); if(e.key==='ArrowRight')stepLB(1); if(e.key==='ArrowLeft')stepLB(-1); });
+
+/* ---------------- FILTER ---------------- */
+let REGION = 'all';
+function renderFilter(){
+  const opts = [['all','全部','var(--ink)'],...Object.entries(REGIONS).map(([k,v])=>[k,v.name,v.color])];
+  $('#filter').innerHTML = opts.map(([k,n,c])=>`<button data-r="${k}" style="--fc:${c}" class="${k==='all'?'on':''}">${n}${k==='all'?'':` <small>(${HOTELS.filter(h=>h.region===k).length})</small>`}</button>`).join('');
+  $$('#filter button').forEach(b=>b.addEventListener('click',()=>{
+    REGION=b.dataset.r; $$('#filter button').forEach(x=>x.classList.toggle('on',x===b)); applyFilter();
+  }));
+}
+function applyFilter(){
+  $$('#cards [data-region], #cmpTable [data-region], #scenTable [data-region]').forEach(el=>{
+    el.classList.toggle('is-hidden', REGION!=='all' && el.dataset.region!==REGION); });
+  renderCalc();
+}
+
+/* ---------------- CALCULATOR ---------------- */
+const S = {nights:1, day:'wk', people:20, rooms:10, dinners:1};
+function cost(h,s){
+  const c = h.calc, rate = (s.day==='we' && c.we!=null) ? c.we : c.wk;
+  const tables = Math.ceil(s.people/10);
+  const room = s.rooms*s.nights*rate + c.bf*s.people*s.nights;
+  const food = tables*c.table*s.dinners;
+  const move = s.people*c.move;
+  return {room,food,move,total:room+food+move,pp:(room+food+move)/s.people, weMissing: s.day==='we' && c.we==null};
+}
+function renderCalc(){
+  const tables = Math.ceil(S.people/10);
+  $('#tableInfo').textContent = `｜晚餐 ${tables} 桌 × ${S.dinners} 次`;
+  const rows = HOTELS.filter(h=>REGION==='all'||h.region===REGION).map(h=>({h,c:cost(h,S)})).sort((a,b)=>a.c.total-b.c.total);
+  const max = Math.max(...rows.map(r=>r.c.total));
+  $('#resList').innerHTML = rows.map((r,i)=>{
+    const {h,c}=r, rc=REGIONS[h.region].color, w=v=>(v/max*100).toFixed(2)+'%';
+    return `<div class="res">
+      <div class="rank">${i+1}</div>
+      <div class="nm"><span class="dot" style="background:${rc}"></span>${h.name}<span class="conf c-${h.calc.conf}">可信度 ${h.calc.conf}</span><small>${REGIONS[h.region].name}</small></div>
+      <div class="barbox"><div class="bar" title="住宿 ${fmt(c.room)}／晚餐 ${fmt(c.food)}／交通 ${fmt(c.move)}">
+        <span style="width:${w(c.room)};background:var(--s-room)"></span><span style="width:${w(c.food)};background:var(--s-food)"></span><span style="width:${w(c.move)};background:var(--s-move)"></span></div>
+        <div class="bar-note">住宿 ${fmt(c.room)} ・ 晚餐 ${fmt(c.food)} ・ 交通 ${fmt(c.move)}${c.weMissing?' ・ <span class="tbc">假日價待確認，暫用平日價</span>':''}</div></div>
+      <div class="tot"><b>$${fmt(c.total)}</b><small>每人約 $${fmt(c.pp)}</small></div>
+    </div>`;
+  }).join('');
+}
+function bindControls(){
+  $$('.seg').forEach(seg=>{ const k=seg.dataset.key;
+    $$('button',seg).forEach(b=>b.addEventListener('click',()=>{
+      $$('button',seg).forEach(x=>x.classList.toggle('on',x===b));
+      S[k] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; renderCalc();
+    }));
+  });
+  $$('.step').forEach(st=>{ const k=st.dataset.key, mn=+st.dataset.min, mx=+st.dataset.max;
+    $$('button',st).forEach(b=>b.addEventListener('click',()=>{
+      S[k]=Math.min(mx,Math.max(mn,S[k]+ +b.dataset.d)); $('output',st).textContent=S[k]; renderCalc();
+    }));
+  });
+}
+function renderScen(){
+  const sc = [['2天1夜・平日',{nights:1,day:'wk'}],['2天1夜・假日',{nights:1,day:'we'}],['3天2夜・平日',{nights:2,day:'wk'}],['3天2夜・假日',{nights:2,day:'we'}]];
+  const base = {people:20,rooms:10,dinners:1};
+  const vals = sc.map(([_,o])=>HOTELS.map(h=>cost(h,{...base,...o}).total));
+  const mins = vals.map(v=>Math.min(...v));
+  $('#scenTable').innerHTML = `<thead><tr><th>飯店</th><th>地區</th>${sc.map(s=>`<th class="num">${s[0]}</th>`).join('')}<th>可信度</th></tr></thead><tbody>`+
+    HOTELS.map((h,hi)=>`<tr data-region="${h.region}"><td><span class="dot" style="background:${REGIONS[h.region].color}"></span><b>${h.name}</b></td><td>${REGIONS[h.region].name}</td>`+
+      sc.map((s,si)=>{const c=cost(h,{...base,...s[1]}); const v=vals[si][hi]; const best=v===mins[si];
+        return `<td class="num">${best?'<span class="best">':''}${fmt(v)}${best?'</span>':''}<br><small style="color:var(--muted)">(${fmt(c.pp)})${c.weMissing?' *':''}</small></td>`}).join('')+
+      `<td><span class="conf c-${h.calc.conf}">${h.calc.conf}</span></td></tr>`).join('')+'</tbody>';
+  $('#assump').innerHTML = `<details class="more" ${PRINT?'open':''} style="border:0"><summary style="color:var(--ink)"><span class="chev">▸</span> 試算用的參考價與假設</summary><div class="more-body"><div class="tbl-wrap" style="box-shadow:none;border:1px solid var(--line)"><table><thead><tr><th>飯店</th><th>每晚房價（平日／假日）</th><th>晚餐每桌（含服務費）</th><th>城際交通／人（來回）</th></tr></thead><tbody>`+
+    HOTELS.map(h=>`<tr><td><b>${h.name}</b></td><td>${fmt(h.calc.wk)}／${h.calc.we==null?'<span class="tbc">待確認</span>':fmt(h.calc.we)}${h.calc.bf?`＋早餐 ${h.calc.bf}/人`:''}<br><small style="color:var(--muted)">${h.calc.roomNote}</small></td><td>${fmt(h.calc.table)}<br><small style="color:var(--muted)">${h.calc.tableNote}</small></td><td>${fmt(h.calc.move)}<br><small style="color:var(--muted)">${h.calc.moveNote}</small></td></tr>`).join('')+
+    `</tbody></table></div><p style="font-size:12.5px;color:var(--muted)"><span class="best">綠底</span>＝該情境最便宜。* 假日價查無資料，暫用平日價，實際會更高。</p></div></details>`;
+}
+
+/* ---------------- COMPARE ---------------- */
+function renderCmp(){
+  const cols = [['wk','2 人房・平日'],['we','2 人房・假日'],['bf','早餐加購'],['pr','包廂／每桌人數'],['min','包廂低消'],['menu','桌菜（10 人）'],['go','板橋→飯店'],['grp','團體優惠'],['bundle','飯店＋交通優惠']];
+  $('#cmpTable').innerHTML = `<thead><tr><th>飯店</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>`+
+    HOTELS.map(h=>`<tr data-region="${h.region}"><td><span class="dot" style="background:${REGIONS[h.region].color}"></span><b>${h.name}</b><br><small style="color:var(--muted)">${REGIONS[h.region].name}・${h.stars.replace(/★+ ?/,'')}</small></td>${cols.map(c=>`<td>${h.cmp[c[0]]}</td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+
+/* ---------------- CHECKLIST ---------------- */
+const CHECKS = [
+  {t:'共同問題（每間都問）', tel:'', c:'var(--ink)', items:['20 人、10 間房、1–2 晚的團體價？幾間房起算？','2027 年 1–3 月平日／假日、含早／不含早報價','中餐廳能否 20 人同一間包廂（或兩桌同包廂）？低消？','10 人桌菜價格與菜單','團體能否使用官網的高鐵聯票／交通套票？']},
+  {t:'長榮鳳凰（礁溪）', tel:'03-910-0988（鳳凰軒分機 2806）｜業務 02-7730-7888', c:'var(--yilan)', items:['假日（週五、六、日）房價加多少？','鳳凰軒包廂數、兩桌能否同一間']},
+  {t:'蘭城晶英', tel:'業務 03-910-1006｜紅樓 03-910-1011', c:'var(--yilan)', items:['「就享住蘭城」平假日價差','紅樓 10 人特餐價格、包廂與低消']},
+  {t:'耐斯王子', tel:'05-277-1999 分機 6116–6118', c:'var(--chiayi)', items:['房價是否含早、早餐加購價','5 樓 32 坪廳可否擺 2 桌用餐、低消、桌菜價']},
+  {t:'兆品 嘉義', tel:'05-229-3998｜台北業務 02-2998-6788', c:'var(--chiayi)', items:['房價是否含早','2 桌能否安排廂房或 B1 嘉怡廳']},
+  {t:'台南晶英', tel:'訂房 06-390-3000｜晶英軒 06-390-3020', c:'var(--tainan)', items:['各房型平假日定價、早餐加購價','晶英軒包廂數、每間人數、平日低消','高鐵 55 折 2027/1 是否延續']},
+  {t:'台南禧榕軒', tel:'訂房 06-222-2188｜宴會 06-223-3678', c:'var(--tainan)', items:['不含早房價、早餐加購價、星級','宴會廳最少幾桌、包廂低消','公司團體能否用高鐵聯票專案']},
+  {t:'高雄洲際', tel:'07-339-1888（轉業務部）', c:'var(--kaohsiung)', items:['2027/1–3 月各房型實際房價','涵閣 20 人包廂可訂日期','2027 年是否有新的高鐵聯票']},
+];
+function renderChecks(){
+  const saved = (!PRINT && store.get('trip-checks')) || {};
+  $('#checks').innerHTML = CHECKS.map((g,gi)=>`<div class="check reveal" style="--rc:${g.c}"><h4>${g.t}</h4>${g.tel?`<div class="tel">☎ ${telify(g.tel)}</div>`:'<div class="tel">打給每間飯店時都要問</div>'}
+    <div class="progress"><i></i></div>
+    ${g.items.map((it,ii)=>`<label><input type="checkbox" data-k="${gi}-${ii}" ${saved[gi+'-'+ii]?'checked':''}><span>${it}</span></label>`).join('')}</div>`).join('');
+  const upd = ()=>$$('.check').forEach(c=>{const b=$$('input',c); $('.progress i',c).style.width=(b.filter(x=>x.checked).length/b.length*100)+'%'});
+  $$('#checks input').forEach(i=>i.addEventListener('change',()=>{ const s=store.get('trip-checks')||{}; s[i.dataset.k]=i.checked; store.set('trip-checks',s); upd(); }));
+  upd();
+}
+
+/* ---------------- SOURCES ---------------- */
+const SRC = [
+  ['長榮鳳凰（礁溪）',[['房型','https://jiaosi.evergreen-hotels.com/room-view.jsp?id=1'],['鳳凰軒桌菜','https://jiaosi.evergreen-hotels.com/dining/yilan-cuisine'],['交通','https://jiaosi.evergreen-hotels.com/about/transportation'],['旅展報導','https://www.ctee.com.tw/news/20261015700686-430503'],['可樂旅遊','https://www.colatour.com.tw/C10G_DomTour/C10G14_TourItinerary.aspx?TourNo=11675']]],
+  ['蘭城晶英',[['房價','https://www.silksplace-yilan.com.tw/n/gr_rates.aspx'],['就享住蘭城','https://www.silksplace-yilan.com.tw/n/news/news.aspx?ID=13711'],['紅樓訂位','https://booking.silksplace-yilan.com.tw/redlantern/redlantern_c.aspx'],['住宿券條款','https://24h.pchome.com.tw/prod/DBCRN2-A900GSQFU']]],
+  ['耐斯王子',[['房型','https://www.niceprincehotel.com.tw/room-detail/stantard-room'],['餐廳','https://www.niceprincehotel.com.tw/dining-detail/alishan-ballroom/'],['會議室','https://www.niceprincehotel.com.tw/meeting/'],['交通','https://www.niceprincehotel.com.tw/location/']]],
+  ['兆品 嘉義',[['客房','https://chiayi.maisondechinehotel.com/tw/room.php'],['餐廳','https://chiayi.maisondechinehotel.com/tw/dining.php'],['春酒尾牙','https://chiayi.maisondechinehotel.com/tw/news-info-chiayi.php?id=1815'],['高鐵聯票','https://chiayi.maisondechinehotel.com/tw/news-info-chiayi.php?id=1831']]],
+  ['台南晶英',[['官網','https://tainan.silksplace.com'],['高鐵 55 折報導','https://money.udn.com/money/story/5648/9748816']]],
+  ['台南禧榕軒',[['宴會廳','https://www.grandbanyanhotel.com/halls-detail/grand-banyan-banquet-hall/'],['尾牙春酒','https://www.grandbanyanhotel.com/news-detail/year-end-banquet2027__1/'],['高鐵聯票','https://www.grandbanyanhotel.com/news-detail/taiwan-high-speed-rail__17/'],['交通','https://www.grandbanyanhotel.com/traffic_directory/']]],
+  ['高雄洲際',[['房型','https://ickaohsiung.com/room/'],['湛露','https://ickaohsiung.com/restaurant/zhanlu/'],['包廂低消表','https://ic-kaohsiung.com/2025-zhanluminimum'],['桌菜菜單','https://ic-kaohsiung.com/zhanlutablemenu'],['可樂高鐵假期','https://www.colatour.com.tw/C10G_DomTour/C10G14_TourItinerary.aspx?TourNo=14857']]],
+  ['COZZI Blu 和逸',[['房型','https://cozzi.cathayhotel.com.tw/cozzi/blu/rooms/intro-blu-rooms'],['逸薈軒','https://cozzi.cathayhotel.com.tw/cozzi/blu/restaurant/yihuixuan'],['Hello 2027','https://cozzi.cathayhotel.com.tw/en/cozzi/blu/news-content/amc_hello2027']]],
+  ['交通',[['高鐵票價查詢','https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c'],['台鐵時刻','https://tip.railway.gov.tw/tra-tip-web/tip/tip001/tip112/gobytime'],['高鐵團體票報導','https://www.ctee.com.tw/news/20260304701877-431401'],['遊覽車行情','https://www.tripool.app/articles/tour-bus-charter-tour-prices']]],
+];
+function renderSrc(){
+  $('#srcs').innerHTML = SRC.map(([n,ls])=>`<p><b style="color:var(--ink)">${n}</b>：${ls.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('、')}</p>`).join('');
+}
+
+/* ---------------- EFFECTS ---------------- */
+function effects(){
+  if(PRINT || !('IntersectionObserver' in window)){ $$('.reveal').forEach(e=>e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+  $$('.reveal').forEach((e,i)=>{ e.style.transitionDelay = (i%4*70)+'ms'; io.observe(e); });
+  $$('[data-count]').forEach(el=>{ const to=+el.dataset.count; let t0;
+    const step=ts=>{ t0??=ts; const p=Math.min(1,(ts-t0)/1100); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(step); };
+    el.textContent='0'; requestAnimationFrame(step); });
+  const links = $$('.nav a.link'), secs = links.map(a=>$(a.getAttribute('href')));
+  const onScroll = ()=>{ const y = scrollY+120; let cur=-1; secs.forEach((s,i)=>{ if(s && s.offsetTop<=y) cur=i; });
+    links.forEach((a,i)=>a.classList.toggle('active',i===cur)); $('#totop').classList.toggle('show',scrollY>700); };
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  $('#totop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+}
+
+renderCards(); renderFilter(); bindControls(); renderCalc(); renderScen(); renderCmp(); renderChecks(); renderSrc(); effects();
+</script>
+</body>
+</html>
